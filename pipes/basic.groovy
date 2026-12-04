@@ -1,4 +1,4 @@
-@Library('jenkins-shared-library') _
+@Library('devops-jenkins-lib') _
 
 pipeline {
     agent any
