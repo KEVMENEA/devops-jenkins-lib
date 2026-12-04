@@ -11,7 +11,7 @@ def call(Map config = [:]) {
     def scannerHome = tool 'sonar-scanner'
 
     withSonarQubeEnv(
-        credentialsId: 'SONARQUBE-TOKEN',
+        credentialsId: 'SONAR-TOKEN',
         installationName: 'sonar-scanner'
     ) {
         sh """
