@@ -1,4 +1,4 @@
-def call(String name, String key, String version) {
+def call(Map config = [:]) {
     script {
         def scannerHome = tool 'sonar-scanner'
         withSonarQubeEnv(
