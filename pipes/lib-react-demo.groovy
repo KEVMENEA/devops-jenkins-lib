@@ -99,7 +99,7 @@ pipeline {
                         script {
                             dockerBuild(
                                 imageName: "${DH_IMAGE}", 
-                                dockerfile: "demo.Dockerfile", 
+                                dockerfile: "Dockerfile", 
                                 template: "react.Dockerfile"
                             )
                         }
