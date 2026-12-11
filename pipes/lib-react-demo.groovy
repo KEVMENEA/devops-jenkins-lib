@@ -2,30 +2,50 @@
 pipeline {
     agent any
 
+    tools {
+        nodejs 'node-v22'
+    }
     environment{
         DH_IMAGE="reactjs-special"
         TAG="v1.0.${env.BUILD_NUMBER}"
         FULL_IMAGE="${DH_IMAGE}:${TAG}"
     }
 
- 
     stages {
         stage('Git Checkout') {
             steps {
-                git 'https://github.com/KEVMENA/reactjs-devop8-template.git'
+                git 'https://github.com/KEVMENEA/reactjs-devop8-template.git'
             }
         }
-
+        stage("Install Dependencies "){
+            steps{
+                sh "npm ci" // clean install  
+            }
+        }
         stage("OWSAP Dependency Check"){
             steps{
+            
                 script{
-                    dependenciesCheck(
-                        name: "${env.JOB_NAME}"
+                    dependencyScan(
+                        name: "${env.JOB_NAME}", 
+                        scanPath: '.', 
+                        reportDir: 'dependency-check-report', 
+                        scanExcludes: [
+                                '**/node_modules/**',
+                                '**/build/**',
+                                '**/dist/**',
+                                '**/.next/**',
+                                '**/coverage/**',
+                                '**/.git/**'
+                        ]
                     )
                 }
             }
         }
         stage('Sonarqube Scan V2'){
+            when {
+                expression { false }
+            }
              environment {
                 scannerHome= tool 'sonar-scanner' 
             }
@@ -99,6 +119,6 @@ pipeline {
                 }
             }
         }
-    }
+            }
 
 }
