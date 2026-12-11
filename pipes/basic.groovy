@@ -6,12 +6,11 @@ pipeline {
     environment {
         TAG = "v1.0.${env.BUILD_NUMBER}"
         IMG_NAME = 'jenkins-g12-reactjs'
-        DH_USER = 'kevmenea'
+        DH_USER = 'meneakev'
         FULL_IMG = "${DH_USER}/${IMG_NAME}:${TAG}"
     }
 
     stages {
-
         stage('Checkout') {
             steps {
                 git 'https://github.com/KEVMENEA/reactjs-devop8-template'
@@ -22,10 +21,10 @@ pipeline {
             steps {
                 script {
                     sonarScanV2(
-                        key: 'react-project',
-                        name: 'ReactProject',
-                        version: '1.0.0'
-                    )
+                key: 'react-project',
+                name: 'ReactProject',
+                version: '1.0.0'
+            )
                 }
             }
         }
@@ -56,7 +55,7 @@ pipeline {
 
                     docker build \
                         -t "$FULL_IMG" \
-                        -f prod.Dockerfile .
+                        -f Dockerfile .
                 '''
             }
         }
@@ -64,21 +63,21 @@ pipeline {
         stage('Push') {
             steps {
                 withCredentials([
-                    usernamePassword(
-                        credentialsId: 'DH_CREDIT',
-                        passwordVariable: 'PASSWORD',
-                        usernameVariable: 'USERNAME'
-                    )
-                ]) {
+            usernamePassword(
+                credentialsId: 'DH_CREDIT',
+                passwordVariable: 'PASSWORD',
+                usernameVariable: 'USERNAME'
+            )
+        ]) {
                     sh '''
-                        set +x
+                set +x
 
-                        echo "$PASSWORD" | docker login \
-                            -u "$USERNAME" \
-                            --password-stdin
+                printf '%s' "$PASSWORD" | docker login \
+                    -u "$USERNAME" \
+                    --password-stdin
 
-                        docker push "$FULL_IMG"
-                    '''
+                docker push "$FULL_IMG"
+            '''
                 }
             }
         }
